@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>耆膳智库 - 顾问工作平台</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/layui@2.6.8/dist/css/layui.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #1e9fff;
+        --secondary-color: #5fb878;
+        --accent-color: #ffb800;
+        --dark-color: #393d49;
+        --light-color: #f8f8f8;
+        --border-color: #e6e6e6;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .layui-layout-admin .layui-header {
+        background: linear-gradient(135deg, var(--primary-color), #0d8ae3);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .layui-layout-admin .layui-logo {
+        color: #fff;
+        font-weight: 700;
+        font-size: 20px;
+        padding-left: 20px;
+      }
+
+      .header-user {
+        display: flex;
+        align-items: center;
+        padding-right: 20px;
+      }
+
+      .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10px;
+        color: white;
+      }
+
+      .layui-side {
+        background-color: white;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .layui-nav-tree {
+        background-color: transparent;
+      }
+
+      .layui-nav-tree .layui-nav-item a {
+        color: #555;
+        font-weight: 500;
+        padding: 12px 20px;
+        transition: var(--transition);
+      }
+
+      .layui-nav-tree .layui-nav-item a:hover {
+        background-color: rgba(30, 159, 255, 0.05);
+        color: var(--primary-color);
+      }
+
+      .layui-nav-tree .layui-nav-itemed > a,
+      .layui-nav-tree .layui-nav-itemed > a:hover {
+        background-color: rgba(30, 159, 255, 0.1);
+        color: var(--primary-color);
+      }
+
+      .layui-nav-tree .layui-nav-child {
+        background-color: rgba(245, 247, 250, 0.8);
+      }
+
+      .layui-nav-tree .layui-nav-child a {
+        padding-left: 50px;
+      }
+
+      .layui-body {
+        background-color: #f5f7fa;
+        padding: 20px;
+      }
+
+      .page-header {
+        background: white;
+        padding: 20px 30px;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        margin-bottom: 20px;
+        border-left: 4px solid var(--primary-color);
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .page-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .page-subtitle {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .system-container {
+        max-width: 900px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .system-section {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: var(--shadow);
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .setting-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .setting-item:last-child {
+        border-bottom: none;
+      }
+
+      .setting-info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .setting-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .setting-desc {
+        font-size: 12px;
+        color: #666;
+      }
+
+      .setting-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .toggle-switch {
+        position: relative;
+        width: 50px;
+        height: 24px;
+        background: #ccc;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .toggle-switch.active {
+        background: var(--primary-color);
+      }
+
+      .toggle-switch::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 20px;
+        height: 20px;
+        background: white;
+        border-radius: 50%;
+        transition: var(--transition);
+      }
+
+      .toggle-switch.active::before {
+        transform: translateX(26px);
+      }
+
+      .radio-group {
+        display: flex;
+        gap: 15px;
+      }
+
+      .radio-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+      }
+
+      .radio-item input[type="radio"] {
+        margin: 0;
+      }
+
+      .radio-item label {
+        cursor: pointer;
+        font-size: 14px;
+        color: #333;
+      }
+
+      .select-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .select-btn {
+        padding: 6px 12px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .select-btn:hover {
+        background: #0d8ae3;
+        transform: translateY(-1px);
+      }
+
+      .select-btn.secondary {
+        background: #6c757d;
+      }
+
+      .select-btn.secondary:hover {
+        background: #5a6268;
+      }
+
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .status-enabled {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .status-disabled {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      .data-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #666;
+      }
+
+      .data-size {
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      .security-section {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: var(--shadow);
+        border-left: 4px solid var(--secondary-color);
+      }
+
+      .security-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .security-item:last-child {
+        border-bottom: none;
+      }
+
+      .security-info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .security-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .security-desc {
+        font-size: 12px;
+        color: #666;
+      }
+
+      .security-status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .security-btn {
+        padding: 6px 12px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 15px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .security-btn:hover {
+        background: #0d8ae3;
+        transform: translateY(-1px);
+      }
+
+      .security-btn.secondary {
+        background: #6c757d;
+      }
+
+      .security-btn.secondary:hover {
+        background: #5a6268;
+      }
+
+      .device-count {
+        font-size: 12px;
+        color: #666;
+        margin-left: 5px;
+      }
+
+      @media (max-width: 768px) {
+        .system-container {
+          max-width: 100%;
+        }
+
+        .setting-item,
+        .security-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .setting-control,
+        .security-status {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .radio-group {
+          flex-direction: column;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layui-layout layui-layout-admin">
+      <!-- 引入导航组件 -->
+      <div id="navigation-container"></div>
+
+      <div class="layui-body">
+        <!-- 页面头部 -->
+        <div class="page-header">
+          <div class="page-title">
+            <i class="fas fa-cog"></i>
+            系统设置
+          </div>
+          <div class="page-subtitle">个性化设置与系统偏好管理</div>
+        </div>
+
+        <!-- 系统设置主体内容 -->
+        <div class="system-container">
+          <!-- 通知设置 -->
+          <div class="system-section">
+            <div class="section-title">
+              <i class="fas fa-bell"></i>
+              通知设置
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">新任务提醒</div>
+                <div class="setting-desc">接收新任务分配通知</div>
+              </div>
+              <div class="setting-control">
+                <div
+                  class="toggle-switch active"
+                  onclick="toggleSwitch(this, 'newTask')"
+                ></div>
+                <span class="status-badge status-enabled">已开启</span>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">审核结果通知</div>
+                <div class="setting-desc">接收任务审核结果通知</div>
+              </div>
+              <div class="setting-control">
+                <div
+                  class="toggle-switch active"
+                  onclick="toggleSwitch(this, 'auditResult')"
+                ></div>
+                <span class="status-badge status-enabled">已开启</span>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">营销活动通知</div>
+                <div class="setting-desc">接收平台营销活动信息</div>
+              </div>
+              <div class="setting-control">
+                <div
+                  class="toggle-switch"
+                  onclick="toggleSwitch(this, 'marketing')"
+                ></div>
+                <span class="status-badge status-disabled">未开启</span>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">系统更新提醒</div>
+                <div class="setting-desc">接收系统功能更新通知</div>
+              </div>
+              <div class="setting-control">
+                <div
+                  class="toggle-switch active"
+                  onclick="toggleSwitch(this, 'systemUpdate')"
+                ></div>
+                <span class="status-badge status-enabled">已开启</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 隐私设置 -->
+          <div class="system-section">
+            <div class="section-title">
+              <i class="fas fa-user-secret"></i>
+              隐私设置
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">身份显示方式</div>
+                <div class="setting-desc">选择在平台上的身份展示方式</div>
+              </div>
+              <div class="setting-control">
+                <div class="radio-group">
+                  <div class="radio-item">
+                    <input
+                      type="radio"
+                      id="realName"
+                      name="identity"
+                      value="realName"
+                      checked
+                    />
+                    <label for="realName">显示真实姓名</label>
+                  </div>
+                  <div class="radio-item">
+                    <input
+                      type="radio"
+                      id="nickname"
+                      name="identity"
+                      value="nickname"
+                    />
+                    <label for="nickname">显示昵称</label>
+                  </div>
+                  <div class="radio-item">
+                    <input
+                      type="radio"
+                      id="anonymous"
+                      name="identity"
+                      value="anonymous"
+                    />
+                    <label for="anonymous">匿名展示</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 工作台设置 -->
+          <div class="system-section">
+            <div class="section-title">
+              <i class="fas fa-desktop"></i>
+              工作台设置
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">默认首页</div>
+                <div class="setting-desc">设置登录后的默认显示页面</div>
+              </div>
+              <div class="setting-control">
+                <div class="select-control">
+                  <span>任务中心</span>
+                  <button class="select-btn" onclick="selectDefaultPage()">
+                    选择
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">主题模式</div>
+                <div class="setting-desc">选择界面显示主题</div>
+              </div>
+              <div class="setting-control">
+                <div class="radio-group">
+                  <div class="radio-item">
+                    <input
+                      type="radio"
+                      id="lightTheme"
+                      name="theme"
+                      value="light"
+                      checked
+                    />
+                    <label for="lightTheme">浅色</label>
+                  </div>
+                  <div class="radio-item">
+                    <input
+                      type="radio"
+                      id="darkTheme"
+                      name="theme"
+                      value="dark"
+                    />
+                    <label for="darkTheme">深色</label>
+                  </div>
+                  <div class="radio-item">
+                    <input
+                      type="radio"
+                      id="autoTheme"
+                      name="theme"
+                      value="auto"
+                    />
+                    <label for="autoTheme">自动</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">语言设置</div>
+                <div class="setting-desc">选择界面显示语言</div>
+              </div>
+              <div class="setting-control">
+                <div class="select-control">
+                  <span>简体中文</span>
+                  <button
+                    class="select-btn secondary"
+                    onclick="changeLanguage()"
+                  >
+                    切换
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 数据与存储 -->
+          <div class="system-section">
+            <div class="section-title">
+              <i class="fas fa-database"></i>
+              数据与存储
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">自动备份频率</div>
+                <div class="setting-desc">设置数据自动备份的时间间隔</div>
+              </div>
+              <div class="setting-control">
+                <div class="select-control">
+                  <span>每天</span>
+                  <button class="select-btn" onclick="selectBackupFrequency()">
+                    选择
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">缓存数据</div>
+                <div class="setting-desc">清理临时缓存文件释放存储空间</div>
+              </div>
+              <div class="setting-control">
+                <div class="data-info">
+                  <span class="data-size">1.2GB</span>
+                  <button class="select-btn secondary" onclick="clearCache()">
+                    清理缓存
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">消息记录保存</div>
+                <div class="setting-desc">设置聊天消息的保存期限</div>
+              </div>
+              <div class="setting-control">
+                <div class="select-control">
+                  <span>永久保存</span>
+                  <button class="select-btn" onclick="selectMessageSave()">
+                    选择
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 安全设置 -->
+          <div class="security-section">
+            <div class="section-title">
+              <i class="fas fa-shield-alt"></i>
+              安全设置
+            </div>
+
+            <div class="security-item">
+              <div class="security-info">
+                <div class="security-title">登录密码修改</div>
+                <div class="security-desc">修改账户登录密码</div>
+              </div>
+              <div class="security-status">
+                <button class="security-btn" onclick="changePassword()">
+                  修改
+                </button>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <div class="security-info">
+                <div class="security-title">指纹/面部识别</div>
+                <div class="security-desc">使用生物识别技术快速登录</div>
+              </div>
+              <div class="security-status">
+                <span class="status-badge status-disabled">未开启</span>
+                <button
+                  class="security-btn secondary"
+                  onclick="enableBiometric()"
+                >
+                  开启
+                </button>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <div class="security-info">
+                <div class="security-title">二次验证</div>
+                <div class="security-desc">启用两步验证增强账户安全</div>
+              </div>
+              <div class="security-status">
+                <span class="status-badge status-disabled">未开启</span>
+                <button
+                  class="security-btn secondary"
+                  onclick="enableTwoFactor()"
+                >
+                  开启
+                </button>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <div class="security-info">
+                <div class="security-title">登录设备管理</div>
+                <div class="security-desc">管理已登录的设备</div>
+              </div>
+              <div class="security-status">
+                <span class="device-count">3台设备</span>
+                <button
+                  class="security-btn secondary"
+                  onclick="manageDevices()"
+                >
+                  管理
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 引入layui脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/layui@2.6.8/dist/layui.min.js"></script>
+
+    <script>
+      // 加载导航组件
+      function loadNavigation() {
+        fetch("navigation.html")
+          .then((response) => response.text())
+          .then((html) => {
+            document.getElementById("navigation-container").innerHTML = html;
+            // 初始化layui
+            layui.use(["element", "layer"], function () {
+              var element = layui.element;
+              var layer = layui.layer;
+
+              // 设置当前页面为激活状态
+              initNavigation("settings");
+            });
+          })
+          .catch((error) => {
+            console.error("加载导航失败:", error);
+          });
+      }
+
+      // 切换开关
+      function toggleSwitch(element, type) {
+        const isActive = element.classList.contains("active");
+        const statusBadge =
+          element.parentElement.querySelector(".status-badge");
+
+        if (isActive) {
+          element.classList.remove("active");
+          statusBadge.textContent = "未开启";
+          statusBadge.className = "status-badge status-disabled";
+        } else {
+          element.classList.add("active");
+          statusBadge.textContent = "已开启";
+          statusBadge.className = "status-badge status-enabled";
+        }
+
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.msg(`${isActive ? "已关闭" : "已开启"} ${type} 通知`);
+        });
+      }
+
+      // 选择默认页面
+      function selectDefaultPage() {
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.msg("默认页面选择功能开发中...");
+        });
+      }
+
+      // 切换语言
+      function changeLanguage() {
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.msg("语言切换功能开发中...");
+        });
+      }
+
+      // 选择备份频率
+      function selectBackupFrequency() {
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.msg("备份频率设置功能开发中...");
+        });
+      }
+
+      // 清理缓存
+      function clearCache() {
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.confirm(
+            "确定要清理缓存吗？这将删除所有临时文件。",
+            {
+              icon: 3,
+              title: "确认清理",
+            },
+            function (index) {
+              layer.msg("缓存清理完成！");
+              layer.close(index);
+            }
+          );
+        });
+      }
+
+      // 选择消息保存
+      function selectMessageSave() {
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.msg("消息保存设置功能开发中...");
+        });
+      }
+
+      // 修改密码
+      function changePassword() {
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.msg("密码修改功能开发中...");
+        });
+      }
+
+      // 启用生物识别
+      function enableBiometric() {
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.msg("生物识别功能开发中...");
+        });
+      }
+
+      // 启用二次验证
+      function enableTwoFactor() {
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.msg("二次验证功能开发中...");
+        });
+      }
+
+      // 管理设备
+      function manageDevices() {
+        layui.use("layer", function () {
+          var layer = layui.layer;
+          layer.msg("设备管理功能开发中...");
+        });
+      }
+
+      // 页面加载完成后的初始化
+      document.addEventListener("DOMContentLoaded", function () {
+        // 加载导航
+        loadNavigation();
+
+        // 添加动画效果
+        setTimeout(() => {
+          const sections = document.querySelectorAll(
+            ".system-section, .security-section"
+          );
+          sections.forEach((section, index) => {
+            section.style.opacity = "0";
+            section.style.transform = "translateY(20px)";
+            setTimeout(() => {
+              section.style.transition = "all 0.5s ease";
+              section.style.opacity = "1";
+              section.style.transform = "translateY(0)";
+            }, index * 100);
+          });
+        }, 100);
+      });
+
+      // 导航初始化函数
+      function initNavigation(currentPage) {
+        // 移除所有激活状态
+        document.querySelectorAll(".layui-nav-item").forEach((item) => {
+          item.classList.remove("layui-nav-itemed");
+          const link = item.querySelector("a");
+          if (link) {
+            link.classList.remove("active");
+          }
+        });
+
+        // 设置当前页面为激活状态
+        const currentNavItem = document.querySelector(
+          `[data-page="${currentPage}"]`
+        );
+        if (currentNavItem) {
+          currentNavItem.classList.add("layui-nav-itemed");
+          const link = currentNavItem.querySelector("a");
+          if (link) {
+            link.classList.add("active");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

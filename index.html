@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>耆膳智库 - 顾问工作平台</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/layui@2.6.8/dist/css/layui.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #1e9fff;
+        --secondary-color: #5fb878;
+        --accent-color: #ffb800;
+        --danger-color: #ff5722;
+        --dark-color: #393d49;
+        --light-color: #f8f8f8;
+        --border-color: #e6e6e6;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .layui-layout-admin .layui-header {
+        background: linear-gradient(135deg, var(--primary-color), #0d8ae3);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .layui-layout-admin .layui-logo {
+        color: #fff;
+        font-weight: 700;
+        font-size: 20px;
+        padding-left: 20px;
+      }
+
+      .header-user {
+        display: flex;
+        align-items: center;
+        padding-right: 20px;
+      }
+
+      .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10px;
+        color: white;
+      }
+
+      .layui-side {
+        background-color: white;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .layui-nav-tree {
+        background-color: transparent;
+      }
+
+      .layui-nav-tree .layui-nav-item a {
+        color: #555;
+        font-weight: 500;
+        padding: 12px 20px;
+        transition: var(--transition);
+      }
+
+      .layui-nav-tree .layui-nav-item a:hover {
+        background-color: rgba(30, 159, 255, 0.05);
+        color: var(--primary-color);
+      }
+
+      .layui-nav-tree .layui-nav-itemed > a,
+      .layui-nav-tree .layui-nav-itemed > a:hover {
+        background-color: rgba(30, 159, 255, 0.1);
+        color: var(--primary-color);
+      }
+
+      .layui-nav-tree .layui-nav-child {
+        background-color: rgba(245, 247, 250, 0.8);
+      }
+
+      .layui-nav-tree .layui-nav-child a {
+        padding-left: 50px;
+      }
+
+      .layui-body {
+        background-color: #f5f7fa;
+        padding: 20px;
+      }
+
+      .main-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .content-tab {
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .dashboard-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--dark-color);
+      }
+
+      .task-center {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        margin-bottom: 20px;
+      }
+
+      .filter-bar {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+      }
+
+      .filter-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .filter-btn {
+        padding: 8px 16px;
+        border: 1px solid var(--border-color);
+        background: white;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 14px;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+
+      .search-box {
+        position: relative;
+        flex: 1;
+        max-width: 300px;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 10px 40px 10px 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        font-size: 14px;
+      }
+
+      .search-box i {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+      }
+
+      .task-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      .task-table th,
+      .task-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .task-table th {
+        background: #f8f9fa;
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+
+      .task-table tr:hover {
+        background: #f8f9fa;
+      }
+
+      .task-id {
+        font-weight: 600;
+        color: var(--primary-color);
+      }
+
+      .customer-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .customer-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 14px;
+      }
+
+      .task-type {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .type-c-end {
+        background: rgba(30, 159, 255, 0.1);
+        color: var(--primary-color);
+      }
+
+      .type-b-end {
+        background: rgba(95, 184, 120, 0.1);
+        color: var(--secondary-color);
+      }
+
+      .priority {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .priority.high {
+        color: var(--danger-color);
+      }
+
+      .priority.medium {
+        color: var(--accent-color);
+      }
+
+      .priority.low {
+        color: var(--secondary-color);
+      }
+
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .status-rejected {
+        background: rgba(255, 87, 34, 0.1);
+        color: var(--danger-color);
+      }
+
+      .status-pending {
+        background: rgba(255, 184, 0, 0.1);
+        color: var(--accent-color);
+      }
+
+      .status-processing {
+        background: rgba(30, 159, 255, 0.1);
+        color: var(--primary-color);
+      }
+
+      .status-approved {
+        background: rgba(95, 184, 120, 0.1);
+        color: var(--secondary-color);
+      }
+
+      .deadline {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .action-btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: var(--transition);
+      }
+
+      .btn-primary {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #0d8ae3;
+      }
+
+      .task-detail-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+      }
+
+      .modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 95%;
+        max-width: 1200px;
+        max-height: 90vh;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .modal-header {
+        background: var(--primary-color);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-header h2 {
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-body {
+        display: flex;
+        height: calc(90vh - 80px);
+      }
+
+      .customer-panel {
+        width: 300px;
+        background: #f8f9fa;
+        padding: 20px;
+        border-right: 1px solid var(--border-color);
+        overflow-y: auto;
+      }
+
+      .work-area {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      .customer-info-card {
+        background: white;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .customer-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--dark-color);
+        margin-bottom: 10px;
+      }
+
+      .customer-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #666;
+      }
+
+      .health-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .tag {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .tag-diabetes {
+        background: rgba(255, 87, 34, 0.1);
+        color: var(--danger-color);
+      }
+
+      .tag-hypertension {
+        background: rgba(255, 184, 0, 0.1);
+        color: var(--accent-color);
+      }
+
+      .health-archive {
+        background: white;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .archive-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--dark-color);
+      }
+
+      .archive-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 14px;
+      }
+
+      .archive-item:last-child {
+        border-bottom: none;
+      }
+
+      .communication-record {
+        background: white;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: var(--shadow);
+      }
+
+      .comm-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--dark-color);
+      }
+
+      .comm-item {
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+
+      .comm-date {
+        color: #666;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+
+      .tool-panel {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+
+      .tool-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: var(--dark-color);
+      }
+
+      .tool-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .tool-btn {
+        padding: 10px 15px;
+        border: 1px solid var(--border-color);
+        background: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .tool-btn:hover {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+
+      .work-section {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: var(--dark-color);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .health-analysis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .analysis-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        text-align: center;
+      }
+
+      .analysis-label {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 5px;
+      }
+
+      .analysis-value {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+
+      .meal-plan {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .meal-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .meal-card:hover {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      .meal-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .nutrition-calculator {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+
+      .nutrition-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+      }
+
+      .nutrition-item {
+        text-align: center;
+      }
+
+      .nutrition-value {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--primary-color);
+      }
+
+      .nutrition-label {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      .smart-review {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+
+      .review-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .review-item:last-child {
+        border-bottom: none;
+      }
+
+      .review-icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: white;
+      }
+
+      .review-icon.success {
+        background: var(--secondary-color);
+      }
+
+      .review-icon.warning {
+        background: var(--accent-color);
+      }
+
+      .submit-section {
+        text-align: center;
+        padding: 20px;
+      }
+
+      .submit-btn {
+        padding: 12px 30px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .submit-btn:hover {
+        background: #0d8ae3;
+        transform: translateY(-2px);
+      }
+
+      /* 餐次编辑弹窗样式 */
+      .meal-edit-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+      }
+
+      .meal-modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 95%;
+        max-width: 1000px;
+        max-height: 90vh;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .meal-modal-header {
+        background: var(--primary-color);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .meal-modal-header h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .meal-close-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: var(--transition);
+      }
+
+      .meal-close-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .meal-modal-body {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        max-height: calc(90vh - 140px);
+      }
+
+      .meal-info {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+
+      .meal-time {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+
+      .meal-time i {
+        color: var(--primary-color);
+      }
+
+      .meal-section {
+        margin-bottom: 25px;
+      }
+
+      .meal-section .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: var(--dark-color);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .meal-table-container {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        margin-bottom: 15px;
+      }
+
+      .meal-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .meal-table th,
+      .meal-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .meal-table th {
+        background: #f8f9fa;
+        font-weight: 600;
+        color: var(--dark-color);
+        font-size: 14px;
+      }
+
+      .meal-table tbody tr:hover {
+        background: #f8f9fa;
+      }
+
+      .meal-action-btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        margin-right: 5px;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .replace-btn {
+        background: var(--accent-color);
+        color: white;
+      }
+
+      .replace-btn:hover {
+        background: #e6a700;
+      }
+
+      .delete-btn {
+        background: var(--danger-color);
+        color: white;
+      }
+
+      .delete-btn:hover {
+        background: #e64a19;
+      }
+
+      .add-btn {
+        background: var(--secondary-color);
+        color: white;
+      }
+
+      .add-btn:hover {
+        background: #4cae4c;
+      }
+
+      .add-meal-btn {
+        width: 100%;
+        padding: 12px;
+        border: 2px dashed var(--border-color);
+        background: transparent;
+        color: var(--primary-color);
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 15px;
+      }
+
+      .add-meal-btn:hover {
+        border-color: var(--primary-color);
+        background: rgba(30, 159, 255, 0.05);
+      }
+
+      .search-container {
+        margin-bottom: 15px;
+      }
+
+      .search-input-group {
+        display: flex;
+        margin-bottom: 10px;
+      }
+
+      .meal-search-input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px 0 0 6px;
+        font-size: 14px;
+        outline: none;
+        transition: var(--transition);
+      }
+
+      .meal-search-input:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(30, 159, 255, 0.1);
+      }
+
+      .search-btn {
+        padding: 10px 15px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 0 6px 6px 0;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .search-btn:hover {
+        background: #0d8ae3;
+      }
+
+      .search-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .search-tag {
+        padding: 6px 12px;
+        background: #f8f9fa;
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .search-tag:hover,
+      .search-tag.active {
+        background: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+      }
+
+      .meal-notes {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 14px;
+        resize: vertical;
+        outline: none;
+        transition: var(--transition);
+        font-family: inherit;
+      }
+
+      .meal-notes:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(30, 159, 255, 0.1);
+      }
+
+      .meal-modal-footer {
+        padding: 20px;
+        background: #f8f9fa;
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .meal-btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .cancel-btn {
+        background: #6c757d;
+        color: white;
+      }
+
+      .cancel-btn:hover {
+        background: #5a6268;
+      }
+
+      .save-btn {
+        background: var(--secondary-color);
+        color: white;
+      }
+
+      .save-btn:hover {
+        background: #4cae4c;
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 768px) {
+        .modal-body {
+          flex-direction: column;
+        }
+
+        .customer-panel {
+          width: 100%;
+          border-right: none;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .meal-plan {
+          grid-template-columns: 1fr;
+        }
+
+        .health-analysis {
+          grid-template-columns: 1fr;
+        }
+
+        .meal-modal-content {
+          width: 98%;
+          max-height: 95vh;
+        }
+
+        .meal-table th,
+        .meal-table td {
+          padding: 8px 10px;
+          font-size: 12px;
+        }
+
+        .meal-action-btn {
+          padding: 4px 8px;
+          font-size: 10px;
+        }
+
+        .search-tags {
+          justify-content: center;
+        }
+      }
+
+      /* 错误提示区域样式 */
+      .error-panel {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        border: 1px solid #e9ecef;
+      }
+
+      .error-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        background: white;
+        border-left: 4px solid #dc3545;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        transition: var(--transition);
+      }
+
+      .error-item:hover {
+        transform: translateX(2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .error-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .error-item.warning {
+        border-left-color: #ffc107;
+      }
+
+      .error-item.info {
+        border-left-color: #17a2b8;
+      }
+
+      .error-icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: white;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .error-item .error-icon {
+        background: #dc3545;
+      }
+
+      .error-item.warning .error-icon {
+        background: #ffc107;
+      }
+
+      .error-item.info .error-icon {
+        background: #17a2b8;
+      }
+
+      .error-content {
+        flex: 1;
+      }
+
+      .error-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 4px;
+      }
+
+      .error-message {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.4;
+      }
+
+      .error-item.warning .error-title {
+        color: #856404;
+      }
+
+      .error-item.warning .error-message {
+        color: #856404;
+      }
+
+      .error-item.info .error-title {
+        color: #0c5460;
+      }
+
+      .error-item.info .error-message {
+        color: #0c5460;
+      }
+
+      .no-errors {
+        text-align: center;
+        padding: 20px;
+        color: var(--secondary-color);
+        font-weight: 500;
+        background: rgba(95, 184, 120, 0.1);
+        border-radius: 6px;
+        border: 1px solid rgba(95, 184, 120, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layui-layout layui-layout-admin">
+      <!-- 引用共享导航 -->
+      <div id="navigation-container"></div>
+
+      <!-- 主体内容 -->
+      <div class="layui-body">
+        <div class="main-content">
+          <!-- 任务中心 -->
+          <div id="task-center" class="content-tab">
+            <div class="dashboard-header">
+              <div class="dashboard-title">
+                <i class="fas fa-tasks"></i> 任务中心
+              </div>
+            </div>
+
+            <!-- 任务中心主界面 -->
+            <div class="task-center">
+              <div class="filter-bar">
+                <div class="filter-item">
+                  <span>筛选:</span>
+                  <button class="filter-btn active">全部</button>
+                  <button class="filter-btn">待处理</button>
+                  <button class="filter-btn">进行中</button>
+                  <button class="filter-btn">待审核</button>
+                  <button class="filter-btn">被驳回</button>
+                </div>
+                <div class="search-box">
+                  <input type="text" placeholder="搜索任务..." />
+                  <i class="fas fa-search"></i>
+                </div>
+              </div>
+
+              <table class="task-table">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>任务ID</th>
+                    <th>客户信息</th>
+                    <th>类型</th>
+                    <th>状态</th>
+                    <th>紧急程度</th>
+                    <th>截止时间</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><input type="checkbox" /></td>
+                    <td class="task-id">T230515</td>
+                    <td>
+                      <div class="customer-info">
+                        <div class="customer-avatar">张</div>
+                        <div>
+                          <div>张凯 (68)</div>
+                          <div style="font-size: 12px; color: #666">
+                            慢病膳食方案
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="task-type type-c-end">C端-慢病</span></td>
+                    <td>
+                      <span class="status-badge status-processing">进行中</span>
+                    </td>
+                    <td>
+                      <div class="priority high">
+                        <i class="fas fa-circle"></i>
+                        紧急
+                      </div>
+                    </td>
+                    <td class="deadline">14:30</td>
+                    <td>
+                      <button
+                        class="action-btn btn-primary"
+                        onclick="openTaskDetail('T230515')"
+                      >
+                        处理
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" /></td>
+                    <td class="task-id">T230516</td>
+                    <td>
+                      <div class="customer-info">
+                        <div class="customer-avatar">安</div>
+                        <div>
+                          <div>安康养老院</div>
+                          <div style="font-size: 12px; color: #666">
+                            机构膳食管理
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="task-type type-b-end">B端-中端</span></td>
+                    <td>
+                      <span class="status-badge status-pending">待处理</span>
+                    </td>
+                    <td>
+                      <div class="priority medium">
+                        <i class="fas fa-circle"></i>
+                        中等
+                      </div>
+                    </td>
+                    <td class="deadline">明天</td>
+                    <td>
+                      <button
+                        class="action-btn btn-primary"
+                        onclick="openTaskDetail('T230516')"
+                      >
+                        处理
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" /></td>
+                    <td class="task-id">T230516-1</td>
+                    <td>
+                      <div class="customer-info">
+                        <div class="customer-avatar">陈</div>
+                        <div>
+                          <div>陈梅 (70)</div>
+                          <div style="font-size: 12px; color: #666">
+                            慢病膳食方案
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="task-type type-c-end">C端-慢病</span></td>
+                    <td>
+                      <span class="status-badge status-approved">待审核</span>
+                    </td>
+                    <td>
+                      <div class="priority medium">
+                        <i class="fas fa-circle"></i>
+                        中等
+                      </div>
+                    </td>
+                    <td class="deadline">今天</td>
+                    <td>
+                      <button
+                        class="action-btn btn-primary"
+                        onclick="openTaskDetail('T230516-1')"
+                      >
+                        查看
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" /></td>
+                    <td class="task-id">T230517</td>
+                    <td>
+                      <div class="customer-info">
+                        <div class="customer-avatar">李</div>
+                        <div>
+                          <div>李明 (72)</div>
+                          <div style="font-size: 12px; color: #666">
+                            慢病膳食方案
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="task-type type-c-end">C端-慢病</span></td>
+                    <td>
+                      <span class="status-badge status-rejected">被驳回</span>
+                    </td>
+                    <td>
+                      <div class="priority medium">
+                        <i class="fas fa-circle"></i>
+                        中等
+                      </div>
+                    </td>
+                    <td class="deadline">昨天</td>
+                    <td>
+                      <button
+                        class="action-btn btn-primary"
+                        onclick="openTaskDetail('T230517')"
+                      >
+                        重新处理
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" /></td>
+                    <td class="task-id">T230518</td>
+                    <td>
+                      <div class="customer-info">
+                        <div class="customer-avatar">王</div>
+                        <div>
+                          <div>王芳 (65)</div>
+                          <div style="font-size: 12px; color: #666">
+                            营养调理方案
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="task-type type-c-end">C端-慢病</span></td>
+                    <td>
+                      <span class="status-badge status-rejected">被驳回</span>
+                    </td>
+                    <td>
+                      <div class="priority low">
+                        <i class="fas fa-circle"></i>
+                        低
+                      </div>
+                    </td>
+                    <td class="deadline">2天前</td>
+                    <td>
+                      <button
+                        class="action-btn btn-primary"
+                        onclick="openTaskDetail('T230518')"
+                      >
+                        重新处理
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" /></td>
+                    <td class="task-id">T230519</td>
+                    <td>
+                      <div class="customer-info">
+                        <div class="customer-avatar">康</div>
+                        <div>
+                          <div>康乐养老院</div>
+                          <div style="font-size: 12px; color: #666">
+                            机构膳食管理
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="task-type type-b-end">B端-高端</span></td>
+                    <td>
+                      <span class="status-badge status-rejected">被驳回</span>
+                    </td>
+                    <td>
+                      <div class="priority high">
+                        <i class="fas fa-circle"></i>
+                        紧急
+                      </div>
+                    </td>
+                    <td class="deadline">3天前</td>
+                    <td>
+                      <button
+                        class="action-btn btn-primary"
+                        onclick="openTaskDetail('T230519')"
+                      >
+                        重新处理
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 任务处理页面模态框 -->
+    <div id="taskDetailModal" class="task-detail-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>
+            <i class="fas fa-edit"></i>
+            任务处理页面 - T230515 张** 慢病膳食方案
+          </h2>
+          <button class="close-btn" onclick="closeTaskDetail()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- 客户信息面板 -->
+          <div class="customer-panel">
+            <div class="customer-info-card">
+              <div class="customer-name">张** (68)</div>
+              <div class="customer-meta">
+                <div class="meta-item">
+                  <i class="fas fa-user"></i>
+                  <span>类型: C端-慢病</span>
+                </div>
+                <div class="meta-item">
+                  <i class="fas fa-tags"></i>
+                  <span>标签: 糖尿病+高血压</span>
+                </div>
+              </div>
+              <div class="health-tags">
+                <span class="tag tag-diabetes">糖尿病</span>
+                <span class="tag tag-hypertension">高血压</span>
+              </div>
+            </div>
+
+            <div class="health-archive">
+              <div class="archive-title">📋 健康档案</div>
+              <div class="archive-item">
+                <span>BMI:</span>
+                <span>26.8</span>
+              </div>
+              <div class="archive-item">
+                <span>血糖:</span>
+                <span>8.7mmol/L</span>
+              </div>
+              <div class="archive-item">
+                <span>过敏:</span>
+                <span>海鲜</span>
+              </div>
+            </div>
+
+            <div class="communication-record">
+              <div class="comm-title">💬 沟通记录</div>
+              <div class="comm-item">
+                <div class="comm-date">2024-01-15</div>
+                <div>子女反馈: "母亲牙口不好，希望推荐软烂易消化的食物..."</div>
+              </div>
+            </div>
+
+            <div class="tool-panel">
+              <div class="tool-title">🔧 工具面板</div>
+              <div class="tool-buttons">
+                <button class="tool-btn">
+                  <i class="fas fa-search"></i>
+                  知识库搜索
+                </button>
+                <button class="tool-btn">
+                  <i class="fas fa-file-alt"></i>
+                  方案模板
+                </button>
+                <button class="tool-btn">
+                  <i class="fas fa-calculator"></i>
+                  营养计算
+                </button>
+                <button class="tool-btn">
+                  <i class="fas fa-exclamation-triangle"></i>
+                  禁忌检查
+                </button>
+                <button class="tool-btn">
+                  <i class="fas fa-file-pdf"></i>
+                  生成报告
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 方案制定主工作区 -->
+          <div class="work-area">
+            <!-- 1. 健康分析 -->
+            <div class="work-section">
+              <div class="section-title">
+                <i class="fas fa-heartbeat"></i>
+                1. 健康分析
+              </div>
+              <div class="health-analysis">
+                <div class="analysis-card">
+                  <div class="analysis-label">体质</div>
+                  <div class="analysis-value">痰湿质</div>
+                </div>
+                <div class="analysis-card">
+                  <div class="analysis-label">慢病</div>
+                  <div class="analysis-value">2型糖尿病</div>
+                </div>
+                <div class="analysis-card">
+                  <div class="analysis-label">风险</div>
+                  <div class="analysis-value">中度</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. 膳食方案设计 -->
+            <div class="work-section">
+              <div class="section-title">
+                <i class="fas fa-utensils"></i>
+                2. 膳食方案设计
+              </div>
+              <div class="meal-plan">
+                <div class="meal-card">
+                  <div class="meal-title">早餐</div>
+                  <div>点击编辑早餐方案</div>
+                </div>
+                <div class="meal-card">
+                  <div class="meal-title">午餐</div>
+                  <div>点击编辑午餐方案</div>
+                </div>
+                <div class="meal-card">
+                  <div class="meal-title">晚餐</div>
+                  <div>点击编辑晚餐方案</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. 营养计算器 -->
+            <div class="work-section">
+              <div class="section-title">
+                <i class="fas fa-calculator"></i>
+                3. 营养计算器
+              </div>
+              <div class="nutrition-calculator">
+                <div class="nutrition-grid">
+                  <div class="nutrition-item">
+                    <div class="nutrition-value">1600</div>
+                    <div class="nutrition-label">能量 (kcal)</div>
+                  </div>
+                  <div class="nutrition-item">
+                    <div class="nutrition-value">65g</div>
+                    <div class="nutrition-label">蛋白质</div>
+                  </div>
+                  <div class="nutrition-item">
+                    <div class="nutrition-value">200g</div>
+                    <div class="nutrition-label">碳水化合物</div>
+                  </div>
+                  <div class="nutrition-item">
+                    <div class="nutrition-value">50g</div>
+                    <div class="nutrition-label">脂肪</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. 智能审查 -->
+            <div class="work-section">
+              <div class="section-title">
+                <i class="fas fa-check-circle"></i>
+                4. 智能审查
+              </div>
+              <div class="smart-review">
+                <div class="review-item">
+                  <div class="review-icon success">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div>✅ 符合糖尿病膳食规范</div>
+                </div>
+                <div class="review-item">
+                  <div class="review-icon warning">
+                    <i class="fas fa-exclamation"></i>
+                  </div>
+                  <div>⚠️ 注意钠含量控制</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. 提交审核 -->
+            <div class="work-section">
+              <div class="section-title">
+                <i class="fas fa-paper-plane"></i>
+                5. 提交审核
+              </div>
+              <div class="submit-section">
+                <button class="submit-btn">
+                  <i class="fas fa-check"></i>
+                  提交审核
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 餐次编辑弹窗 -->
+    <div id="mealEditModal" class="meal-edit-modal">
+      <div class="meal-modal-content">
+        <div class="meal-modal-header">
+          <h2>
+            <i class="fas fa-edit"></i>
+            <span id="mealEditTitle">编辑早餐方案</span>
+          </h2>
+          <button class="meal-close-btn" onclick="closeMealEdit()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="meal-modal-body">
+          <div class="meal-info">
+            <div class="meal-time">
+              <i class="fas fa-clock"></i>
+              <span id="mealTime">餐次: 早餐 · 时间: 7:00-8:00</span>
+            </div>
+          </div>
+
+          <!-- 当前菜品组成 -->
+          <div class="meal-section">
+            <div class="section-title">
+              <i class="fas fa-utensils"></i>
+              🍽️ 菜品组成
+            </div>
+            <div class="meal-table-container">
+              <table class="meal-table">
+                <thead>
+                  <tr>
+                    <th>菜品名称</th>
+                    <th>份量</th>
+                    <th>热量</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="currentMealItems">
+                  <tr>
+                    <td>燕麦粥</td>
+                    <td>50g</td>
+                    <td>185kcal</td>
+                    <td>
+                      <button
+                        class="meal-action-btn replace-btn"
+                        onclick="replaceMealItem(this)"
+                      >
+                        <i class="fas fa-exchange-alt"></i> 替换
+                      </button>
+                      <button
+                        class="meal-action-btn delete-btn"
+                        onclick="deleteMealItem(this)"
+                      >
+                        <i class="fas fa-trash"></i> 删除
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>白煮虾</td>
+                    <td>100g</td>
+                    <td>99kcal</td>
+                    <td>
+                      <button
+                        class="meal-action-btn replace-btn"
+                        onclick="replaceMealItem(this)"
+                      >
+                        <i class="fas fa-exchange-alt"></i> 替换
+                      </button>
+                      <button
+                        class="meal-action-btn delete-btn"
+                        onclick="deleteMealItem(this)"
+                      >
+                        <i class="fas fa-trash"></i> 删除
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>无糖豆浆</td>
+                    <td>200ml</td>
+                    <td>65kcal</td>
+                    <td>
+                      <button
+                        class="meal-action-btn replace-btn"
+                        onclick="replaceMealItem(this)"
+                      >
+                        <i class="fas fa-exchange-alt"></i> 替换
+                      </button>
+                      <button
+                        class="meal-action-btn delete-btn"
+                        onclick="deleteMealItem(this)"
+                      >
+                        <i class="fas fa-trash"></i> 删除
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="add-meal-btn" onclick="showAddMealForm()">
+              <i class="fas fa-plus"></i> 添加菜品
+            </button>
+          </div>
+
+          <!-- 菜品库搜索 -->
+          <div class="meal-section">
+            <div class="section-title">
+              <i class="fas fa-search"></i>
+              🔍 菜品库搜索
+            </div>
+            <div class="search-container">
+              <div class="search-input-group">
+                <input
+                  type="text"
+                  id="mealSearchInput"
+                  placeholder="搜索菜品..."
+                  class="meal-search-input"
+                />
+                <button class="search-btn" onclick="searchMeals()">
+                  <i class="fas fa-search"></i>
+                </button>
+              </div>
+              <div class="search-tags">
+                <span class="search-tag active" onclick="searchByTag('燕麦')"
+                  >燕麦</span
+                >
+                <span class="search-tag" onclick="searchByTag('鸡蛋')"
+                  >鸡蛋</span
+                >
+                <span class="search-tag" onclick="searchByTag('牛奶')"
+                  >牛奶</span
+                >
+                <span class="search-tag" onclick="searchByTag('蔬菜')"
+                  >蔬菜</span
+                >
+              </div>
+            </div>
+            <div class="meal-table-container">
+              <table class="meal-table">
+                <thead>
+                  <tr>
+                    <th>推荐菜品</th>
+                    <th>份量</th>
+                    <th>热量</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="recommendedMealItems">
+                  <tr>
+                    <td>牛奶燕麦粥</td>
+                    <td>50g</td>
+                    <td>195kcal</td>
+                    <td>
+                      <button
+                        class="meal-action-btn add-btn"
+                        onclick="addMealItem(this)"
+                      >
+                        <i class="fas fa-plus"></i> 添加
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>蔬菜燕麦粥</td>
+                    <td>50g</td>
+                    <td>180kcal</td>
+                    <td>
+                      <button
+                        class="meal-action-btn add-btn"
+                        onclick="addMealItem(this)"
+                      >
+                        <i class="fas fa-plus"></i> 添加
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>全麦面包</td>
+                    <td>2片</td>
+                    <td>160kcal</td>
+                    <td>
+                      <button
+                        class="meal-action-btn add-btn"
+                        onclick="addMealItem(this)"
+                      >
+                        <i class="fas fa-plus"></i> 添加
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>清蒸虾仁</td>
+                    <td>80g</td>
+                    <td>85kcal</td>
+                    <td>
+                      <button
+                        class="meal-action-btn add-btn"
+                        onclick="addMealItem(this)"
+                      >
+                        <i class="fas fa-plus"></i> 添加
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 特殊说明 -->
+          <div class="meal-section">
+            <div class="section-title">
+              <i class="fas fa-sticky-note"></i>
+              📝 特殊说明
+            </div>
+            <textarea
+              id="mealNotes"
+              class="meal-notes"
+              placeholder="请输入烹饪要求或注意事项..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <!-- 错误提示区域 -->
+          <div class="meal-section">
+            <div class="section-title">
+              <i class="fas fa-exclamation-triangle"></i>
+              ⚠️ 智能检查提示
+            </div>
+            <div id="errorPanel" class="error-panel">
+              <div class="error-item">
+                <div class="error-icon">
+                  <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="error-content">
+                  <div class="error-title">营养搭配警告</div>
+                  <div class="error-message">
+                    当前方案中蛋白质含量过高，建议减少肉类摄入，增加蔬菜比例
+                  </div>
+                </div>
+              </div>
+              <div class="error-item warning">
+                <div class="error-icon">
+                  <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="error-content">
+                  <div class="error-title">过敏原提醒</div>
+                  <div class="error-message">
+                    检测到客户对海鲜过敏，当前方案中包含虾类，请及时调整
+                  </div>
+                </div>
+              </div>
+              <div class="error-item info">
+                <div class="error-icon">
+                  <i class="fas fa-info-circle"></i>
+                </div>
+                <div class="error-content">
+                  <div class="error-title">优化建议</div>
+                  <div class="error-message">
+                    建议增加富含维生素C的水果，有助于提高免疫力
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="meal-modal-footer">
+          <button class="meal-btn cancel-btn" onclick="closeMealEdit()">
+            <i class="fas fa-times"></i> 取消
+          </button>
+          <button class="meal-btn save-btn" onclick="saveMealEdit()">
+            <i class="fas fa-save"></i> 保存修改
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/layui@2.6.8/dist/layui.min.js"></script>
+    <script>
+      // 加载共享导航组件
+      function loadNavigation() {
+        fetch("navigation.html")
+          .then((response) => response.text())
+          .then((html) => {
+            document.getElementById("navigation-container").innerHTML = html;
+            // 初始化导航
+            initNavigation("task-center");
+          })
+          .catch((error) => {
+            console.error("加载导航失败:", error);
+          });
+      }
+
+      // 页面加载完成后加载导航
+      document.addEventListener("DOMContentLoaded", loadNavigation);
+
+      layui.use(["element", "form"], function () {
+        var element = layui.element;
+        var form = layui.form;
+        var layer = layui.layer;
+
+        // 打开任务详情
+        function openTaskDetail(taskId) {
+          document.getElementById("taskDetailModal").style.display = "block";
+          document.body.style.overflow = "hidden";
+        }
+
+        // 关闭任务详情
+        function closeTaskDetail() {
+          document.getElementById("taskDetailModal").style.display = "none";
+          document.body.style.overflow = "auto";
+        }
+
+        // 点击模态框外部关闭
+        document
+          .getElementById("taskDetailModal")
+          .addEventListener("click", function (e) {
+            if (e.target === this) {
+              closeTaskDetail();
+            }
+          });
+
+        // 筛选功能
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            document
+              .querySelectorAll(".filter-btn")
+              .forEach((b) => b.classList.remove("active"));
+            this.classList.add("active");
+
+            // 获取筛选条件
+            const filterText = this.textContent.trim();
+            filterTasks(filterText);
+          });
+        });
+
+        // 筛选任务函数
+        function filterTasks(filterType) {
+          const rows = document.querySelectorAll(".task-table tbody tr");
+
+          rows.forEach((row) => {
+            const statusBadge = row.querySelector(".status-badge");
+            if (!statusBadge) return;
+
+            const status = statusBadge.textContent.trim();
+            let shouldShow = true;
+
+            switch (filterType) {
+              case "全部":
+                shouldShow = true;
+                break;
+              case "待处理":
+                shouldShow = status === "待处理";
+                break;
+              case "进行中":
+                shouldShow = status === "进行中";
+                break;
+              case "待审核":
+                shouldShow = status === "待审核";
+                break;
+              case "被驳回":
+                shouldShow = status === "被驳回";
+                break;
+              default:
+                shouldShow = true;
+            }
+
+            row.style.display = shouldShow ? "" : "none";
+          });
+        }
+
+        // 工具按钮点击事件
+        document.querySelectorAll(".tool-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const toolName = this.textContent.trim();
+            layer.msg(`打开${toolName}功能`, { icon: 1 });
+          });
+        });
+
+        // 膳食方案卡片点击事件
+        document.querySelectorAll(".meal-card").forEach((card) => {
+          card.addEventListener("click", function () {
+            const mealType = this.querySelector(".meal-title").textContent;
+            openMealEdit(mealType);
+          });
+        });
+
+        // 提交审核按钮
+        document
+          .querySelector(".submit-btn")
+          .addEventListener("click", function () {
+            layer.confirm(
+              "确认提交审核？",
+              {
+                icon: 3,
+                title: "确认提交",
+              },
+              function (index) {
+                layer.msg("方案已提交审核", { icon: 1 });
+                layer.close(index);
+                closeTaskDetail();
+              }
+            );
+          });
+
+        // 餐次编辑弹窗功能
+        let currentMealType = "";
+
+        // 打开餐次编辑弹窗
+        function openMealEdit(mealType) {
+          currentMealType = mealType;
+          const modal = document.getElementById("mealEditModal");
+          const title = document.getElementById("mealEditTitle");
+          const time = document.getElementById("mealTime");
+
+          // 根据餐次类型设置标题和时间
+          const mealConfig = {
+            早餐: {
+              title: "编辑早餐方案",
+              time: "餐次: 早餐 · 时间: 7:00-8:00",
+            },
+            午餐: {
+              title: "编辑午餐方案",
+              time: "餐次: 午餐 · 时间: 12:00-13:00",
+            },
+            晚餐: {
+              title: "编辑晚餐方案",
+              time: "餐次: 晚餐 · 时间: 18:00-19:00",
+            },
+          };
+
+          if (mealConfig[mealType]) {
+            title.textContent = mealConfig[mealType].title;
+            time.textContent = mealConfig[mealType].time;
+          }
+
+          modal.style.display = "block";
+          document.body.style.overflow = "hidden";
+        }
+
+        // 关闭餐次编辑弹窗
+        function closeMealEdit() {
+          document.getElementById("mealEditModal").style.display = "none";
+          document.body.style.overflow = "auto";
+        }
+
+        // 删除菜品
+        function deleteMealItem(button) {
+          const row = button.closest("tr");
+          layer.confirm(
+            "确认删除这个菜品？",
+            {
+              icon: 3,
+              title: "确认删除",
+            },
+            function (index) {
+              row.remove();
+              layer.close(index);
+              layer.msg("菜品已删除", { icon: 1 });
+            }
+          );
+        }
+
+        // 替换菜品
+        function replaceMealItem(button) {
+          const row = button.closest("tr");
+          const mealName = row.cells[0].textContent;
+          layer.msg(`替换菜品: ${mealName}`, { icon: 1 });
+          // 这里可以打开菜品选择器
+        }
+
+        // 添加菜品
+        function addMealItem(button) {
+          const row = button.closest("tr");
+          const mealName = row.cells[0].textContent;
+          const portion = row.cells[1].textContent;
+          const calories = row.cells[2].textContent;
+
+          // 添加到当前菜品列表
+          const tbody = document.getElementById("currentMealItems");
+          const newRow = tbody.insertRow();
+
+          newRow.innerHTML = `
+            <td>${mealName}</td>
+            <td>${portion}</td>
+            <td>${calories}</td>
+            <td>
+              <button class="meal-action-btn replace-btn" onclick="replaceMealItem(this)">
+                <i class="fas fa-exchange-alt"></i> 替换
+              </button>
+              <button class="meal-action-btn delete-btn" onclick="deleteMealItem(this)">
+                <i class="fas fa-trash"></i> 删除
+              </button>
+            </td>
+          `;
+
+          layer.msg(`已添加菜品: ${mealName}`, { icon: 1 });
+        }
+
+        // 搜索菜品
+        function searchMeals() {
+          const searchInput = document.getElementById("mealSearchInput");
+          const searchTerm = searchInput.value.trim();
+
+          if (searchTerm) {
+            layer.msg(`搜索菜品: ${searchTerm}`, { icon: 1 });
+            // 这里可以实现实际的搜索逻辑
+          } else {
+            layer.msg("请输入搜索关键词", { icon: 2 });
+          }
+        }
+
+        // 按标签搜索
+        function searchByTag(tag) {
+          // 更新标签激活状态
+          document
+            .querySelectorAll(".search-tag")
+            .forEach((t) => t.classList.remove("active"));
+          event.target.classList.add("active");
+
+          // 设置搜索输入框
+          document.getElementById("mealSearchInput").value = tag;
+          layer.msg(`按标签搜索: ${tag}`, { icon: 1 });
+        }
+
+        // 显示添加菜品表单
+        function showAddMealForm() {
+          layer.prompt(
+            {
+              title: "添加自定义菜品",
+              formType: 0,
+              area: ["400px", "200px"],
+            },
+            function (value, index, elem) {
+              if (value && value.trim()) {
+                layer.msg(`添加菜品: ${value}`, { icon: 1 });
+                // 这里可以添加自定义菜品到列表
+              }
+              layer.close(index);
+            }
+          );
+        }
+
+        // 保存餐次编辑
+        function saveMealEdit() {
+          const notes = document.getElementById("mealNotes").value;
+          const mealItems = document.querySelectorAll("#currentMealItems tr");
+
+          let mealData = {
+            type: currentMealType,
+            items: [],
+            notes: notes,
+          };
+
+          mealItems.forEach((row) => {
+            mealData.items.push({
+              name: row.cells[0].textContent,
+              portion: row.cells[1].textContent,
+              calories: row.cells[2].textContent,
+            });
+          });
+
+          layer.msg(`${currentMealType}方案已保存`, { icon: 1 });
+          closeMealEdit();
+
+          // 这里可以将数据保存到后端或更新主界面
+          console.log("保存的餐次数据:", mealData);
+        }
+
+        // 点击模态框外部关闭
+        document
+          .getElementById("mealEditModal")
+          .addEventListener("click", function (e) {
+            if (e.target === this) {
+              closeMealEdit();
+            }
+          });
+
+        // 将函数暴露到全局作用域
+        window.openTaskDetail = openTaskDetail;
+        window.closeTaskDetail = closeTaskDetail;
+        window.openMealEdit = openMealEdit;
+        window.closeMealEdit = closeMealEdit;
+        window.deleteMealItem = deleteMealItem;
+        window.replaceMealItem = replaceMealItem;
+        window.addMealItem = addMealItem;
+        window.searchMeals = searchMeals;
+        window.searchByTag = searchByTag;
+        window.showAddMealForm = showAddMealForm;
+        window.saveMealEdit = saveMealEdit;
+      });
+    </script>
+  </body>
+</html>
