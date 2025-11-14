@@ -17,6 +17,7 @@
         --primary-color: #1e9fff;
         --secondary-color: #5fb878;
         --accent-color: #ffb800;
+        --danger-color: #ff5722;
         --dark-color: #393d49;
         --light-color: #f8f8f8;
         --border-color: #e6e6e6;
@@ -38,7 +39,7 @@
       }
 
       .layui-layout-admin .layui-header {
-        background: linear-gradient(135deg, var(--primary-color), #0d8ae3);
+        background: var(--primary-color);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       }
 
@@ -105,6 +106,7 @@
       .layui-body {
         background-color: #f5f7fa;
         padding: 20px;
+        min-height: calc(100vh - 60px);
       }
 
       .page-header {
@@ -114,7 +116,7 @@
         box-shadow: var(--shadow);
         margin-bottom: 20px;
         border-left: 4px solid var(--primary-color);
-        max-width: 800px;
+        max-width: 1000px;
         margin-left: auto;
         margin-right: auto;
       }
@@ -135,7 +137,7 @@
       }
 
       .basic-info-container {
-        max-width: 800px;
+        max-width: 1000px;
         margin: 0 auto;
         display: flex;
         flex-direction: column;
@@ -171,7 +173,7 @@
         width: 80px;
         height: 80px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--primary-color);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -281,7 +283,7 @@
         border: 1px solid var(--primary-color);
         background: white;
         color: var(--primary-color);
-        border-radius: 15px;
+        border-radius: 20px;
         font-size: 12px;
         cursor: pointer;
         transition: var(--transition);
@@ -389,7 +391,7 @@
         background: var(--primary-color);
         color: white;
         border: none;
-        border-radius: 15px;
+        border-radius: 20px;
         font-size: 12px;
         cursor: pointer;
         transition: var(--transition);
@@ -681,7 +683,7 @@
               var layer = layui.layer;
 
               // 设置当前页面为激活状态
-              initNavigation("settings");
+              initNavigation("person");
             });
           })
           .catch((error) => {

@@ -17,6 +17,7 @@
         --primary-color: #1e9fff;
         --secondary-color: #5fb878;
         --accent-color: #ffb800;
+        --danger-color: #ff5722;
         --dark-color: #393d49;
         --light-color: #f8f8f8;
         --border-color: #e6e6e6;
@@ -38,7 +39,7 @@
       }
 
       .layui-layout-admin .layui-header {
-        background: linear-gradient(135deg, var(--primary-color), #0d8ae3);
+        background: var(--primary-color);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       }
 
@@ -105,6 +106,7 @@
       .layui-body {
         background-color: #f5f7fa;
         padding: 20px;
+        min-height: calc(100vh - 60px);
       }
 
       .page-header {
@@ -134,6 +136,21 @@
         font-size: 14px;
       }
 
+      .content-wrapper {
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
       .personal-center {
         display: grid;
         grid-template-columns: 300px 1fr;
@@ -160,7 +177,7 @@
         width: 120px;
         height: 120px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--primary-color);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -187,19 +204,6 @@
           transparent
         );
         transform: rotate(45deg);
-        animation: shine 3s infinite;
-      }
-
-      @keyframes shine {
-        0% {
-          transform: translateX(-100%) translateY(-100%) rotate(45deg);
-        }
-        50% {
-          transform: translateX(100%) translateY(100%) rotate(45deg);
-        }
-        100% {
-          transform: translateX(-100%) translateY(-100%) rotate(45deg);
-        }
       }
 
       .change-avatar-btn {
@@ -237,20 +241,20 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        background: var(--accent-color);
         color: #8b6914;
         padding: 6px 12px;
         border-radius: 15px;
         font-size: 12px;
         font-weight: 600;
         margin: 3px;
-        box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+        box-shadow: 0 2px 8px rgba(255, 184, 0, 0.3);
       }
 
       .badge.expert {
-        background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+        background: var(--danger-color);
         color: white;
-        box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        box-shadow: 0 2px 8px rgba(255, 87, 34, 0.3);
       }
 
       .level-section {
@@ -288,7 +292,7 @@
 
       .progress-fill {
         height: 100%;
-        background: linear-gradient(90deg, var(--primary-color), #0d8ae3);
+        background: var(--primary-color);
         border-radius: 4px;
         width: 70%;
         transition: width 0.3s ease;
@@ -325,7 +329,7 @@
         width: 50px;
         height: 50px;
         border-radius: 50%;
-        background: linear-gradient(135deg, var(--secondary-color), #4caf50);
+        background: var(--secondary-color);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -407,7 +411,7 @@
         width: 50px;
         height: 50px;
         border-radius: 50%;
-        background: linear-gradient(135deg, var(--accent-color), #ff9800);
+        background: var(--accent-color);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -493,6 +497,7 @@
       <div id="navigation-container"></div>
 
       <div class="layui-body">
+        <div class="content-wrapper">
         <!-- 页面头部 -->
         <div class="page-header">
           <div class="page-title">
@@ -624,6 +629,7 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </div>
 
@@ -643,7 +649,7 @@
               var layer = layui.layer;
 
               // 设置当前页面为激活状态
-              initNavigation("settings");
+              initNavigation("person");
             });
           })
           .catch((error) => {

@@ -17,6 +17,7 @@
         --primary-color: #1e9fff;
         --secondary-color: #5fb878;
         --accent-color: #ffb800;
+        --danger-color: #ff5722;
         --dark-color: #393d49;
         --light-color: #f8f8f8;
         --border-color: #e6e6e6;
@@ -38,7 +39,7 @@
       }
 
       .layui-layout-admin .layui-header {
-        background: linear-gradient(135deg, var(--primary-color), #0d8ae3);
+        background: var(--primary-color);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       }
 
@@ -105,6 +106,22 @@
       .layui-body {
         background-color: #f5f7fa;
         padding: 20px;
+        min-height: calc(100vh - 60px);
+      }
+
+      .content-wrapper {
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       .page-header {
@@ -114,6 +131,9 @@
         box-shadow: var(--shadow);
         margin-bottom: 20px;
         border-left: 4px solid var(--primary-color);
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .page-title {
@@ -136,6 +156,9 @@
         border-radius: 8px;
         box-shadow: var(--shadow);
         overflow: hidden;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .filter-section {
@@ -208,7 +231,7 @@
       }
 
       .customer-table th {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--primary-color);
         color: white;
         padding: 15px;
         text-align: left;
@@ -230,11 +253,12 @@
         width: 50px;
         height: 50px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        background: var(--primary-color);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 24px;
+        font-size: 18px;
+        font-weight: 600;
         color: white;
         margin-right: 10px;
       }
@@ -294,7 +318,7 @@
 
       .action-btn {
         padding: 6px 15px;
-        background: #4facfe;
+        background: var(--primary-color);
         color: white;
         border: none;
         border-radius: 20px;
@@ -311,12 +335,12 @@
       }
 
       .action-btn:hover {
-        background: #3d8bfe;
+        background: #0d8ae3;
         transform: translateY(-1px);
       }
 
       .transfer-btn {
-        background: #ff9800;
+        background: var(--accent-color);
         margin: 0;
         min-width: 60px;
         height: 32px;
@@ -367,7 +391,7 @@
       }
 
       .transfer-modal-header {
-        background: linear-gradient(135deg, #ff9800, #f57c00);
+        background: var(--primary-color);
         color: white;
         padding: 20px;
         display: flex;
@@ -487,16 +511,16 @@
 
       .search-btn {
         padding: 10px 15px;
-        background: #ff9800;
+        background: var(--primary-color);
         color: white;
         border: none;
-        border-radius: 0 6px 6px 0;
+        border-radius: 20px;
         cursor: pointer;
         transition: var(--transition);
       }
 
       .search-btn:hover {
-        background: #f57c00;
+        background: #0d8ae3;
       }
 
       .advisor-list {
@@ -868,6 +892,7 @@
       <div id="navigation-container"></div>
 
       <div class="layui-body">
+        <div class="content-wrapper">
         <!-- 页面头部 -->
         <div class="page-header">
           <div class="page-title">
@@ -916,7 +941,7 @@
                 <tr data-type="c">
                   <td>
                     <div class="customer-info">
-                      <div class="avatar">👴</div>
+                      <div class="avatar">张</div>
                     </div>
                   </td>
                   <td>
@@ -950,7 +975,7 @@
                 <tr data-type="b">
                   <td>
                     <div class="customer-info">
-                      <div class="avatar">🏢</div>
+                      <div class="avatar">安</div>
                     </div>
                   </td>
                   <td>
@@ -984,7 +1009,7 @@
                 <tr data-type="c">
                   <td>
                     <div class="customer-info">
-                      <div class="avatar">👵</div>
+                      <div class="avatar">李</div>
                     </div>
                   </td>
                   <td>
@@ -1018,7 +1043,7 @@
                 <tr data-type="b">
                   <td>
                     <div class="customer-info">
-                      <div class="avatar">🏥</div>
+                      <div class="avatar">康</div>
                     </div>
                   </td>
                   <td>
@@ -1052,7 +1077,7 @@
                 <tr data-type="c">
                   <td>
                     <div class="customer-info">
-                      <div class="avatar">👴</div>
+                      <div class="avatar">王</div>
                     </div>
                   </td>
                   <td>
@@ -1142,6 +1167,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
