@@ -39,7 +39,7 @@
       <li class="layui-nav-item" data-page="customer">
         <a href="customer.html"> <i class="fas fa-users"></i> 客户管理 </a>
       </li>
-      <li class="layui-nav-item" data-page="settings">
+      <li class="layui-nav-item" data-page="person">
         <a href="person.html"> <i class="fas fa-user-circle"></i> 个人中心 </a>
         <dl class="layui-nav-child">
           <dd>
@@ -52,15 +52,15 @@
               ><i class="fas fa-certificate"></i> 专业资质</a
             >
           </dd>
-          <dd>
-            <a href="person_system.html"><i class="fas fa-cog"></i> 系统设置</a>
-          </dd>
-          <dd>
-            <a href="person_help.html"
-              ><i class="fas fa-question-circle"></i> 帮助反馈</a
-            >
-          </dd>
         </dl>
+      </li>
+      <li class="layui-nav-item" data-page="system">
+        <a href="person_system.html"><i class="fas fa-cog"></i> 系统设置</a>
+      </li>
+      <li class="layui-nav-item" data-page="help">
+        <a href="person_help.html"
+          ><i class="fas fa-question-circle"></i> 帮助反馈</a
+        >
       </li>
     </ul>
   </div>
@@ -69,7 +69,7 @@
 <!-- 导航样式 -->
 <style>
   .layui-layout-admin .layui-header {
-    background: linear-gradient(135deg, var(--primary-color), #0d8ae3);
+    background: var(--primary-color);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     height: 60px;
     display: flex;
@@ -136,18 +136,32 @@
   }
 
   .layui-nav-tree .layui-nav-item a:hover {
-    background-color: rgba(30, 159, 255, 0.05);
-    color: var(--primary-color);
-  }
-
-  .layui-nav-tree .layui-nav-itemed > a,
-  .layui-nav-tree .layui-nav-itemed > a:hover {
     background-color: rgba(30, 159, 255, 0.1);
     color: var(--primary-color);
   }
 
+  /* 展开的菜单项保持与普通状态一样的样式 */
+  .layui-nav-tree .layui-nav-itemed > a {
+    background-color: transparent !important;
+    color: #555 !important;
+  }
+
+  .layui-nav-tree .layui-nav-itemed > a:hover {
+    background-color: rgba(30, 159, 255, 0.1) !important;
+    color: var(--primary-color) !important;
+  }
+
+  /* 确保子菜单链接的样式 */
+  .layui-nav-tree .layui-nav-itemed .layui-nav-child a {
+    color: #555;
+  }
+
+  .layui-nav-tree .layui-nav-itemed .layui-nav-child a:hover {
+    color: var(--primary-color);
+  }
+
   .layui-nav-tree .layui-nav-child {
-    background-color: rgba(245, 247, 250, 0.8);
+    background-color: #cccccc;
   }
 
   .layui-nav-tree .layui-nav-child a {
@@ -213,15 +227,15 @@
       case "customer.html":
         return "customer";
       case "person.html":
-        return "settings";
+        return "person";
       case "basic-info.html":
-        return "settings";
+        return "person";
       case "person_major.html":
-        return "settings";
+        return "person";
       case "person_system.html":
-        return "settings";
+        return "system";
       case "person_help.html":
-        return "settings";
+        return "help";
       default:
         return null;
     }

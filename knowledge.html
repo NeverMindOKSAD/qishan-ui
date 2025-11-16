@@ -39,7 +39,7 @@
       }
 
       .layui-layout-admin .layui-header {
-        background: linear-gradient(135deg, var(--primary-color), #0d8ae3);
+        background: var(--primary-color);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       }
 
@@ -106,6 +106,7 @@
       .layui-body {
         background-color: #f5f7fa;
         padding: 20px;
+        min-height: calc(100vh - 60px);
       }
 
       .main-content {
@@ -756,6 +757,23 @@
                 "燕麦、苦瓜、山药、黑木耳、银耳、海带、紫菜、魔芋、芹菜、菠菜、黄瓜、冬瓜、南瓜、胡萝卜、白萝卜、洋葱、大蒜、生姜、绿茶",
               negative:
                 "蜂蜜、甜点、肥肉、油炸食品、高糖水果、含糖饮料、酒精、腌制食品、加工肉类",
+              recommendations: [
+                {
+                  icon: "fas fa-heartbeat",
+                  title: "糖尿病合并高血压膳食方案",
+                  desc: "双重慢病综合管理，低糖低盐饮食"
+                },
+                {
+                  icon: "fas fa-chart-line",
+                  title: "血糖监测与饮食调整指南",
+                  desc: "根据血糖波动调整膳食结构"
+                },
+                {
+                  icon: "fas fa-apple-alt",
+                  title: "低GI食物选择指南",
+                  desc: "控制血糖的食物升糖指数表"
+                }
+              ]
             },
             hypertension: {
               title: "高血压老年人膳食指南",
@@ -768,6 +786,23 @@
                 "芹菜、菠菜、香蕉、橙子、苹果、燕麦、黑木耳、海带、紫菜、大蒜、洋葱、绿茶、菊花茶",
               negative:
                 "高盐食品、腌制食品、加工肉类、含钠调味品、酒精、浓茶、咖啡",
+              recommendations: [
+                {
+                  icon: "fas fa-tachometer-alt",
+                  title: "DASH饮食疗法详解",
+                  desc: "临床验证有效的降压饮食方案"
+                },
+                {
+                  icon: "fas fa-seedling",
+                  title: "高钾低钠食物清单",
+                  desc: "有助于控制血压的食物搭配"
+                },
+                {
+                  icon: "fas fa-heartbeat",
+                  title: "心血管保护饮食建议",
+                  desc: "预防并发症的综合饮食方案"
+                }
+              ]
             },
             cardiovascular: {
               title: "心血管病老年人膳食指南",
@@ -780,6 +815,197 @@
                 "深海鱼类、坚果、橄榄油、燕麦、黑木耳、大蒜、洋葱、绿茶、红葡萄酒（适量）",
               negative:
                 "动物内脏、肥肉、油炸食品、反式脂肪、高胆固醇食品、过量酒精",
+              recommendations: [
+                {
+                  icon: "fas fa-fish",
+                  title: "深海鱼类与Omega-3",
+                  desc: "富含不饱和脂肪酸的食物选择"
+                },
+                {
+                  icon: "fas fa-oil-can",
+                  title: "健康油脂选择指南",
+                  desc: "橄榄油、亚麻籽油等优质油脂"
+                },
+                {
+                  icon: "fas fa-heart-pulse",
+                  title: "地中海饮食模式",
+                  desc: "保护心血管的黄金饮食方案"
+                }
+              ]
+            },
+            balanced: {
+              title: "平和质体质调理指南",
+              meta: [
+                { icon: "fas fa-yin-yang", text: "体质特点: 阴阳平和" },
+                { icon: "fas fa-heart", text: "气血充足" },
+                { icon: "fas fa-check-circle", text: "健康状态: 最佳" },
+              ],
+              positive:
+                "五谷杂粮、新鲜蔬菜、应季水果、鱼类、鸡蛋、牛奶、豆制品、坚果、山药、莲子、红枣、枸杞、蜂蜜、绿茶",
+              negative:
+                "过于油腻食物、辛辣刺激、生冷寒凉、过度进补、烟酒、腌制食品、加工食品",
+              recommendations: [
+                {
+                  icon: "fas fa-balance-scale",
+                  title: "四季养生饮食方案",
+                  desc: "顺应自然的季节性饮食调理"
+                },
+                {
+                  icon: "fas fa-spa",
+                  title: "平和体质保持指南",
+                  desc: "维持最佳健康状态的生活方式"
+                },
+                {
+                  icon: "fas fa-leaf",
+                  title: "食养药膳精选",
+                  desc: "温和滋补的日常养生食谱"
+                }
+              ]
+            },
+            "phlegm-damp": {
+              title: "痰湿质体质调理指南",
+              meta: [
+                { icon: "fas fa-tint", text: "体质特点: 痰湿内蕴" },
+                { icon: "fas fa-weight", text: "易肥胖水肿" },
+                { icon: "fas fa-exclamation-triangle", text: "需祛湿化痰" },
+              ],
+              positive:
+                "薏米、赤小豆、冬瓜、白萝卜、山楂、陈皮、生姜、茯苓、荷叶、扁豆、莲藕、海带、紫菜、芹菜、苦瓜、绿茶、普洱茶",
+              negative:
+                "肥肉、油炸食品、甜食、糯米、芋头、奶油、冰淇淋、生冷瓜果、啤酒、浓茶、咖啡、烧烤",
+              recommendations: [
+                {
+                  icon: "fas fa-water",
+                  title: "祛湿排毒食疗方",
+                  desc: "薏米红豆汤等经典祛湿配方"
+                },
+                {
+                  icon: "fas fa-weight-hanging",
+                  title: "健康减重饮食计划",
+                  desc: "低热量高营养的体重管理方案"
+                },
+                {
+                  icon: "fas fa-running",
+                  title: "运动与饮食结合方案",
+                  desc: "改善痰湿体质的综合调理"
+                }
+              ]
+            },
+            grains: {
+              title: "谷物薯类营养指南",
+              meta: [
+                { icon: "fas fa-bread-slice", text: "主食来源" },
+                { icon: "fas fa-fire", text: "提供能量" },
+                { icon: "fas fa-leaf", text: "富含膳食纤维" },
+              ],
+              positive:
+                "大米、小米、糙米、黑米、燕麦、荞麦、玉米、高粱、薏米、红薯、紫薯、山药、土豆、芋头、莲藕",
+              negative:
+                "过度精加工大米、高糖麦片、方便面、油炸薯条、薯片、过量食用（导致血糖波动）",
+              recommendations: [
+                {
+                  icon: "fas fa-wheat",
+                  title: "全谷物饮食益处",
+                  desc: "糙米、燕麦等全谷物的营养价值"
+                },
+                {
+                  icon: "fas fa-carrot",
+                  title: "薯类的营养与烹饪",
+                  desc: "红薯、紫薯等薯类的健康吃法"
+                },
+                {
+                  icon: "fas fa-calculator",
+                  title: "主食份量计算方法",
+                  desc: "老年人主食摄入量推荐标准"
+                }
+              ]
+            },
+            protein: {
+              title: "蛋白质食物营养指南",
+              meta: [
+                { icon: "fas fa-drumstick-bite", text: "优质蛋白来源" },
+                { icon: "fas fa-dumbbell", text: "维持肌肉" },
+                { icon: "fas fa-shield-alt", text: "增强免疫" },
+              ],
+              positive:
+                "鱼类（三文鱼、鲈鱼、带鱼）、鸡胸肉、瘦牛肉、瘦猪肉、鸡蛋、牛奶、酸奶、豆腐、豆浆、黑豆、黄豆、扁豆、虾类、海参",
+              negative:
+                "肥肉、动物内脏、香肠、培根、加工肉制品、腐败变质食物、过量红肉（增加心血管风险）",
+              recommendations: [
+                {
+                  icon: "fas fa-egg",
+                  title: "优质蛋白质来源对比",
+                  desc: "不同蛋白质食物的营养价值分析"
+                },
+                {
+                  icon: "fas fa-seedling",
+                  title: "植物蛋白与动物蛋白",
+                  desc: "豆制品等植物蛋白的合理搭配"
+                },
+                {
+                  icon: "fas fa-user-md",
+                  title: "老年人蛋白质需求",
+                  desc: "预防肌肉流失的蛋白质摄入"
+                }
+              ]
+            },
+            vegetables: {
+              title: "蔬菜水果营养指南",
+              meta: [
+                { icon: "fas fa-apple-alt", text: "维生素矿物质" },
+                { icon: "fas fa-leaf", text: "膳食纤维丰富" },
+                { icon: "fas fa-seedling", text: "抗氧化物质" },
+              ],
+              positive:
+                "深色蔬菜（菠菜、西蓝花、胡萝卜、紫甘蓝）、叶菜类（小白菜、油菜、生菜）、茄果类（西红柿、茄子、青椒）、瓜类（黄瓜、冬瓜、苦瓜）、菌菇类、苹果、香蕉、橙子、猕猴桃、蓝莓",
+              negative:
+                "腌制蔬菜、过夜蔬菜、发霉水果、高糖水果罐头、果汁饮料（糖分高）、不新鲜蔬果",
+              recommendations: [
+                {
+                  icon: "fas fa-palette",
+                  title: "彩虹饮食法",
+                  desc: "不同颜色蔬果的营养特点"
+                },
+                {
+                  icon: "fas fa-calendar-alt",
+                  title: "应季蔬果选购指南",
+                  desc: "一年四季的时令蔬果推荐"
+                },
+                {
+                  icon: "fas fa-blender",
+                  title: "蔬果烹饪与保存",
+                  desc: "最大化保留营养的烹调方法"
+                }
+              ]
+            },
+            templates: {
+              title: "标准膳食方案模板",
+              meta: [
+                { icon: "fas fa-clipboard-list", text: "三餐合理搭配" },
+                { icon: "fas fa-balance-scale", text: "营养均衡" },
+                { icon: "fas fa-clock", text: "定时定量" },
+              ],
+              positive:
+                "早餐(7:00-8:00): 杂粮粥/全麦面包 + 鸡蛋 + 牛奶 + 蔬菜；午餐(11:30-12:30): 米饭/杂粮饭 + 瘦肉/鱼类 + 2种蔬菜 + 豆制品；晚餐(17:30-18:30): 主食适量 + 清淡菜肴 + 汤类；加餐(10:00/15:00): 水果/坚果/酸奶",
+              negative:
+                "不吃早餐、暴饮暴食、过晚进食、零食替代正餐、单一饮食结构、过度节食、边看电视边吃饭、进食过快",
+              recommendations: [
+                {
+                  icon: "fas fa-calendar-week",
+                  title: "一周膳食搭配示例",
+                  desc: "7天不重样的营养餐单"
+                },
+                {
+                  icon: "fas fa-shopping-cart",
+                  title: "食材采购清单",
+                  desc: "一周营养膳食所需食材清单"
+                },
+                {
+                  icon: "fas fa-utensils",
+                  title: "食物份量参考",
+                  desc: "老年人每餐食物份量建议"
+                }
+              ]
             },
           };
 
@@ -799,6 +1025,7 @@
           const negativeList = document.querySelector(
             ".recommendation-item.negative .rec-list"
           );
+          const recommendationsList = document.querySelector(".recommendations-list");
 
           contentHeader.textContent = data.title;
 
@@ -813,6 +1040,24 @@
 
           positiveList.textContent = data.positive;
           negativeList.textContent = data.negative;
+
+          // 更新相关推荐
+          if (data.recommendations && recommendationsList) {
+            recommendationsList.innerHTML = data.recommendations
+              .map(
+                (rec) =>
+                  `<div class="recommendation-card">
+                    <div class="rec-card-icon">
+                      <i class="${rec.icon}"></i>
+                    </div>
+                    <div class="rec-card-content">
+                      <div class="rec-card-title">${rec.title}</div>
+                      <div class="rec-card-desc">${rec.desc}</div>
+                    </div>
+                  </div>`
+              )
+              .join("");
+          }
         }
       });
     </script>

@@ -17,6 +17,7 @@
         --primary-color: #1e9fff;
         --secondary-color: #5fb878;
         --accent-color: #ffb800;
+        --danger-color: #ff5722;
         --dark-color: #393d49;
         --light-color: #f8f8f8;
         --border-color: #e6e6e6;
@@ -38,7 +39,7 @@
       }
 
       .layui-layout-admin .layui-header {
-        background: linear-gradient(135deg, var(--primary-color), #0d8ae3);
+        background: var(--primary-color);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       }
 
@@ -105,6 +106,7 @@
       .layui-body {
         background-color: #f5f7fa;
         padding: 20px;
+        min-height: calc(100vh - 60px);
       }
 
       .page-header {
@@ -203,6 +205,42 @@
         margin-left: 20px;
       }
 
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease, padding 0.5s ease, opacity 0.5s ease;
+        opacity: 0;
+        padding: 0 20px;
+        margin-left: 20px;
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+      }
+
+      /* Hover临时展开（仅当未被点击锁定时） */
+      .faq-item:hover:not(.expanded) .faq-answer {
+        max-height: 500px;
+        opacity: 1;
+        padding: 10px 20px;
+      }
+
+      /* 点击锁定展开状态 */
+      .faq-item.expanded .faq-answer {
+        max-height: 500px;
+        opacity: 1;
+        padding: 10px 20px;
+      }
+
+      /* 展开时箭头旋转 */
+      .faq-item.expanded::before {
+        transform: translateY(-50%) rotate(90deg) !important;
+      }
+
+      /* Hover时箭头不旋转（仅点击展开时旋转） */
+      .faq-item:hover:not(.expanded)::before {
+        transform: translateY(-50%);
+      }
+
       .contact-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -259,7 +297,7 @@
         background: var(--primary-color);
         color: white;
         border: none;
-        border-radius: 15px;
+        border-radius: 20px;
         font-size: 12px;
         cursor: pointer;
         transition: var(--transition);
@@ -376,7 +414,7 @@
         background: var(--primary-color);
         color: white;
         border: none;
-        border-radius: 6px;
+        border-radius: 20px;
         font-size: 14px;
         font-weight: 600;
         cursor: pointer;
@@ -425,7 +463,7 @@
         background: var(--secondary-color);
         color: white;
         border: none;
-        border-radius: 15px;
+        border-radius: 20px;
         font-size: 12px;
         cursor: pointer;
         transition: var(--transition);
@@ -506,15 +544,42 @@
             <div class="faq-list">
               <div class="faq-item" onclick="showFaqAnswer(this)">
                 <div class="faq-question">如何制定个性化膳食方案？</div>
+                <div class="faq-answer">
+                  1. 详细了解客户的基本信息（年龄、性别、身高体重、健康状况）<br>
+                  2. 评估客户的营养需求和饮食偏好<br>
+                  3. 根据疾病状况制定相应的营养干预方案<br>
+                  4. 提供具体的食物选择和搭配建议<br>
+                  5. 定期跟踪和调整方案
+                </div>
               </div>
               <div class="faq-item" onclick="showFaqAnswer(this)">
                 <div class="faq-question">遇到复杂病例如何处理？</div>
+                <div class="faq-answer">
+                  1. 详细收集病史和检查报告<br>
+                  2. 咨询相关专科医生意见<br>
+                  3. 制定多学科协作方案<br>
+                  4. 密切监测病情变化<br>
+                  5. 及时调整营养干预策略
+                </div>
               </div>
               <div class="faq-item" onclick="showFaqAnswer(this)">
                 <div class="faq-question">审核不通过怎么办？</div>
+                <div class="faq-answer">
+                  1. 仔细阅读审核意见和修改建议<br>
+                  2. 补充完善相关资料<br>
+                  3. 重新提交审核申请<br>
+                  4. 如仍有疑问，可联系客服协助处理
+                </div>
               </div>
               <div class="faq-item" onclick="showFaqAnswer(this)">
                 <div class="faq-question">如何提升服务质量评分？</div>
+                <div class="faq-answer">
+                  1. 提供专业、准确的营养建议<br>
+                  2. 及时响应客户需求<br>
+                  3. 保持良好的沟通态度<br>
+                  4. 持续学习提升专业能力<br>
+                  5. 关注客户反馈并持续改进
+                </div>
               </div>
             </div>
           </div>
@@ -691,7 +756,7 @@
               var layer = layui.layer;
 
               // 设置当前页面为激活状态
-              initNavigation("settings");
+              initNavigation("help");
             });
           })
           .catch((error) => {
@@ -699,38 +764,10 @@
           });
       }
 
-      // 显示FAQ答案
+      // 切换FAQ答案展开/折叠
       function showFaqAnswer(element) {
-        const question = element.querySelector(".faq-question").textContent;
-        let answer = "";
-
-        switch (question) {
-          case "如何制定个性化膳食方案？":
-            answer =
-              "1. 详细了解客户的基本信息（年龄、性别、身高体重、健康状况）\n2. 评估客户的营养需求和饮食偏好\n3. 根据疾病状况制定相应的营养干预方案\n4. 提供具体的食物选择和搭配建议\n5. 定期跟踪和调整方案";
-            break;
-          case "遇到复杂病例如何处理？":
-            answer =
-              "1. 详细收集病史和检查报告\n2. 咨询相关专科医生意见\n3. 制定多学科协作方案\n4. 密切监测病情变化\n5. 及时调整营养干预策略";
-            break;
-          case "审核不通过怎么办？":
-            answer =
-              "1. 仔细阅读审核意见和修改建议\n2. 补充完善相关资料\n3. 重新提交审核申请\n4. 如仍有疑问，可联系客服协助处理";
-            break;
-          case "如何提升服务质量评分？":
-            answer =
-              "1. 提供专业、准确的营养建议\n2. 及时响应客户需求\n3. 保持良好的沟通态度\n4. 持续学习提升专业能力\n5. 关注客户反馈并持续改进";
-            break;
-        }
-
-        layui.use("layer", function () {
-          var layer = layui.layer;
-          layer.alert(answer, {
-            title: question,
-            area: ["500px", "auto"],
-            maxWidth: "90%",
-          });
-        });
+        // Toggle展开/折叠状态
+        element.classList.toggle("expanded");
       }
 
       // 打开在线客服
